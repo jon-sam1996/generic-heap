@@ -2,21 +2,10 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdbool.h>
-
-// A function pointer type for comparison function.
-// Should return < 0 if first < second, 0 if equal, > 0 if first > second.
-typedef int (*CompareFunc)(void *, void *);
+#include "heap.h"
 
 // Internal swap helper for two pointers in the heap array.
 void swap_ptr(void **data, size_t i, size_t smallest);
-
-// Generic heap structure holding void* data.
-struct Heap {
-    void **data;             // Array of element pointers
-    size_t heap_size;        // Number of elements currently in the heap
-    size_t capacity;         // Allocated size of the data array
-    CompareFunc cmp;         // User-provided comparison function
-};
 
 // Maintain the min-heap property from index downward.
 void min_heapify(struct Heap *heap, size_t index);

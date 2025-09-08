@@ -1,0 +1,286 @@
+# Individual Test Case Explanations
+
+This document provides detailed explanations for each test case in the Generic Heap Test Suite. Each test is designed to verify specific aspects of the heap implementation.
+
+## Test 1: Basic Heap Operations
+
+**Purpose**: Validates the core functionality of the heap implementation.
+
+**What it tests**:
+- Heap creation and initialization
+- Push operations with multiple elements
+- Peek operation to access minimum element
+- Pop operations verifying sorted order (min-heap property)
+- Size tracking and empty state detection
+
+**Test Data**: `{42, 13, 7, 99, 5, 88}`
+
+**Expected Behavior**:
+- After pushing all elements, the heap should contain 6 elements
+- The minimum element (5) should be accessible via peek
+- Popping elements should return them in sorted order: `5, 7, 13, 42, 88, 99`
+- After all pops, the heap should be empty
+
+**Why this test matters**: This is the fundamental test that ensures the heap's primary purpose - maintaining elements in a way that allows efficient access to the minimum element.
+
+## Test 2: Empty Heap Operations
+
+**Purpose**: Verifies proper handling of edge cases when operating on an empty heap.
+
+**What it tests**:
+- Peek operation on empty heap (should return NULL)
+- Pop operation on empty heap (should return NULL)
+- Proper error handling for invalid operations
+
+**Test Data**: Empty heap (no elements)
+
+**Expected Behavior**:
+- `heap_peek()` should return NULL without crashing
+- `heap_pop()` should return NULL without crashing
+- No memory leaks or segmentation faults
+
+**Why this test matters**: Ensures the heap gracefully handles boundary conditions and doesn't crash when users attempt invalid operations.
+
+## Test 3: Single Element Heap
+
+**Purpose**: Tests heap behavior with the minimum non-empty case.
+
+**What it tests**:
+- Push operation with single element
+- Peek operation on single-element heap
+- Pop operation on single-element heap
+- State transitions from empty to single-element to empty
+
+**Test Data**: Single integer value `42`
+
+**Expected Behavior**:
+- After pushing one element, heap size should be 1
+- Peek should return the single element
+- Pop should return the single element and make heap empty
+- Heap should maintain consistency throughout
+
+**Why this test matters**: Single-element heaps are a common edge case that can reveal bugs in heap property maintenance and state management.
+
+## Test 4: Heap Resizing
+
+**Purpose**: Validates the heap's ability to dynamically grow when capacity is exceeded.
+
+**What it tests**:
+- Automatic capacity expansion
+- Heap property maintenance after resizing
+- Memory management during growth
+- Correctness of operations after resizing
+
+**Test Data**: 10 integers `{10, 20, 30, 40, 50, 60, 70, 80, 90, 100}` with initial capacity of 2
+
+**Expected Behavior**:
+- Heap should automatically resize when pushing more than 2 elements
+- All 10 elements should be successfully stored
+- Minimum element (10) should still be accessible
+- Heap property should be maintained after resizing
+
+**Why this test matters**: Dynamic resizing is crucial for practical heap usage, and bugs in this area can cause memory corruption or incorrect heap behavior.
+
+## Test 5: String Heap (Different Data Type)
+
+**Purpose**: Demonstrates the generic nature of the heap implementation with a different data type.
+
+**What it tests**:
+- Heap operations with string data
+- Custom comparison function for strings
+- Alphabetical ordering (lexicographic comparison)
+- Generic heap functionality with non-integer data
+
+**Test Data**: String array `{"zebra", "apple", "banana", "cherry"}`
+
+**Expected Behavior**:
+- Strings should be ordered alphabetically: `"apple", "banana", "cherry", "zebra"`
+- Heap should work correctly with string pointers
+- Custom comparison function should work properly
+
+**Why this test matters**: Proves the heap's generic design works with different data types and comparison functions, not just integers.
+
+## Test 6: Heap Property Maintenance
+
+**Purpose**: Directly verifies that the min-heap property is maintained after operations.
+
+**What it tests**:
+- Parent-child relationship validation
+- Min-heap property: parent ≤ children
+- Correctness of heapify operations
+- Internal heap structure integrity
+
+**Test Data**: Random integers `{50, 30, 70, 20, 40, 60, 80, 10}`
+
+**Expected Behavior**:
+- For every parent node, its value should be ≤ both children
+- Heap structure should be valid after all insertions
+- No violations of the min-heap property
+
+**Why this test matters**: The heap property is the fundamental invariant that makes heaps useful. This test directly validates that the implementation maintains this critical property.
+
+## Test 7: Edge Cases
+
+**Purpose**: Tests extreme boundary conditions and unusual scenarios.
+
+**What it tests**:
+- Zero capacity initialization
+- Operations on zero-capacity heap
+- Automatic resizing from zero capacity
+- Memory allocation edge cases
+
+**Test Data**: Zero-capacity heap, then single element `42`
+
+**Expected Behavior**:
+- Heap creation with zero capacity should succeed
+- Pushing one element should trigger resizing
+- Heap should work normally after resizing
+- No memory allocation errors
+
+**Why this test matters**: Edge cases often reveal subtle bugs that don't appear in normal usage. Zero capacity is an extreme case that tests the robustness of the resizing mechanism.
+
+## Test 8: Float Heap (Generic Property Test)
+
+**Purpose**: Validates the heap's generic nature with floating-point numbers.
+
+**What it tests**:
+- Heap operations with floating-point data type
+- Proper floating-point comparison handling
+- Ascending order with decimal values
+- Generic heap functionality with non-integer types
+
+**Test Data**: Float array `{3.14f, 2.71f, 1.41f, 1.73f, 0.57f}`
+
+**Expected Behavior**:
+- Floats should be ordered in ascending order: `{0.57f, 1.41f, 1.73f, 2.71f, 3.14f}`
+- Heap should handle floating-point precision correctly
+- Custom float comparison function should work properly
+
+**Why this test matters**: Proves the heap works with floating-point numbers, demonstrating true generic capability beyond integers.
+
+## Test 9: Custom Struct Heap (Generic Property Test)
+
+**Purpose**: Tests heap with custom data structures and field-based comparison.
+
+**What it tests**:
+- Heap operations with custom `Person` struct
+- Comparison based on struct field (age)
+- Complex data type handling
+- Field-based ordering logic
+
+**Test Data**: Person structs with ages `{25, 30, 20, 35}`
+
+**Expected Behavior**:
+- Persons should be ordered by age (youngest first): `{20, 25, 30, 35}`
+- Heap should work with complex data structures
+- Custom comparison function should access struct fields correctly
+
+**Why this test matters**: Demonstrates the heap can work with complex data types and custom comparison logic, proving true generic design.
+
+## Test 10: Max-Heap Behavior (Generic Property Test)
+
+**Purpose**: Tests heap with reverse ordering to simulate max-heap behavior.
+
+**What it tests**:
+- Heap with descending comparison function
+- Max-heap behavior using min-heap implementation
+- Comparison function flexibility
+- Reverse ordering capability
+
+**Test Data**: Integer array `{10, 50, 30, 80, 20}`
+
+**Expected Behavior**:
+- Elements should be returned in descending order: `{80, 50, 30, 20, 10}`
+- Largest element should be accessible first
+- Comparison function should control ordering direction
+
+**Why this test matters**: Shows the heap's flexibility - the same implementation can behave as both min-heap and max-heap depending on the comparison function.
+
+## Test 11: Mixed Data Types (Generic Property Test)
+
+**Purpose**: Tests multiple heaps with different data types simultaneously.
+
+**What it tests**:
+- Multiple heap instances with different data types
+- Independent operation of different typed heaps
+- Type safety and isolation
+- Concurrent usage of different comparison functions
+
+**Test Data**: One element each of `int`, `float`, and `char*` types
+
+**Expected Behavior**:
+- Each heap should maintain its own data type
+- No cross-contamination between different typed heaps
+- Each heap should work independently
+- Correct type preservation during operations
+
+**Why this test matters**: Proves the heap implementation supports multiple instances with different types simultaneously, demonstrating true generic design.
+
+## Test 12: Comparison Function Flexibility (Generic Property Test)
+
+**Purpose**: Tests the same data with different comparison functions to verify ordering flexibility.
+
+**What it tests**:
+- Same data with different comparison functions
+- Min-heap vs max-heap behavior with identical data
+- Comparison function's control over ordering
+- Flexibility of the generic design
+
+**Test Data**: Integer array `{5, 1, 9, 3}` tested with both ascending and descending comparison
+
+**Expected Behavior**:
+- With `int_cmp()`: ascending order `{1, 3, 5, 9}`
+- With `int_desc_cmp()`: descending order `{9, 5, 3, 1}`
+- Same data should produce different orderings based on comparison function
+
+**Why this test matters**: Demonstrates that the comparison function completely controls the heap's behavior, proving the implementation's true generic nature.
+
+## Test Coverage Summary
+
+The test suite provides comprehensive coverage of:
+
+1. **Functional Testing**: All public API functions are tested
+2. **Edge Case Testing**: Boundary conditions and unusual scenarios
+3. **Error Handling**: Proper behavior for invalid operations
+4. **Memory Management**: Correct allocation and deallocation
+5. **Data Type Flexibility**: Works with different data types (int, float, char*, custom structs)
+6. **Correctness Verification**: Heap property maintenance
+7. **Dynamic Behavior**: Resizing and growth patterns
+8. **Generic Properties**: True generic implementation with any data type
+9. **Comparison Function Flexibility**: User-defined ordering control
+10. **Multi-instance Support**: Multiple heaps with different types simultaneously
+11. **Ordering Flexibility**: Both min-heap and max-heap behavior
+12. **Complex Data Types**: Custom structures with field-based comparison
+
+## Running Individual Tests
+
+While the test suite runs all tests together, you can modify the `main()` function to run specific tests:
+
+```c
+int main() {
+    printf("Running specific test...\n");
+    test_basic_heap_operations();  // Run only this test
+    return 0;
+}
+```
+
+## Debugging Failed Tests
+
+If a test fails:
+
+1. **Check the error message**: It shows expected vs actual values
+2. **Examine the test data**: Verify the input is what you expect
+3. **Trace through the logic**: Use a debugger to step through the failing test
+4. **Verify heap property**: Manually check that the heap maintains its invariant
+5. **Check memory management**: Ensure no leaks or double-frees
+
+## Test Maintenance
+
+When modifying the heap implementation:
+
+1. **Run all tests**: Ensure no regressions
+2. **Add new tests**: For new functionality or edge cases
+3. **Update existing tests**: If behavior changes are intentional
+4. **Document changes**: Update this file if test behavior changes
+
+The test suite serves as both validation and documentation of expected heap behavior, making it easier to maintain and extend the implementation.
